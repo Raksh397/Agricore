@@ -9,4 +9,3 @@ pandas
 pillow
 requests
 jsonschema
-tensorflow

@@ -35,6 +35,10 @@ app.include_router(dataset.router, tags=["Datasets"])
 
 app.mount("/uploads", StaticFiles(directory=community.UPLOAD_DIR), name="uploads")
 
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
 @app.get("/")
 def home():
     return {"message": "Agricore Backend is running", "status": "active"}

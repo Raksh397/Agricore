@@ -49,3 +49,7 @@ Thumbs.db
 
 # Local demo/test images (derived from dataset)
 demo_test_images/
+
+.vercel
+.wrangler/
+.dev.vars*

@@ -159,6 +159,28 @@ All UI text, crop names, disease names, chatbot replies, and form labels are ava
 
 ---
 
+## ▲ Deploy full stack to Cloudflare
+
+The React frontend is served as Worker static assets. The FastAPI/PyTorch backend runs in a Cloudflare Container. Durable Objects persist community posts and uploaded images across container restarts.
+
+Cloudflare Containers require the Workers Paid plan and metered container usage. This project configures a 4 GiB `standard-1` instance for model inference.
+Deploying a Dockerfile-based Container from your machine also requires Docker Desktop to be installed and running. Alternatively, connect the repository to Workers Builds and use `npx wrangler deploy` as the production deploy command.
+
+Connect the repository to **Workers Builds** and select the `cloudflare-deploy` branch with the repository root as the project root. Configure:
+
+| Workers Builds setting | Value |
+|---|---|
+| Install command | `npm --prefix frontend ci` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Build variable | `VITE_CLERK_PUBLISHABLE_KEY` from your Clerk instance |
+
+Containers require Workers Paid and Dockerfile builds run remotely in Workers Builds. Add `GEMINI_API_KEY` as a Worker secret in Cloudflare if you want the chatbot's online AI provider.
+
+The production frontend calls the backend on the same Cloudflare origin. The local development app continues to use `http://localhost:8000`.
+
+---
+
 ## 📦 Tech Stack
 
 **Frontend:** React 18, Vite 5, Tailwind CSS, react-i18next, Framer Motion, Leaflet, Recharts, Clerk, PWA (Workbox)

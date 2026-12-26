@@ -53,3 +53,18 @@ coverage.xml
 .vscode/
 .idea/
 *.log
+
+# Keep the root Docker context limited to files required by the API image.
+**
+!backend/
+!backend/**
+!dataset/
+!dataset/processed/
+!dataset/processed/**
+backend/.env
+backend/.venv/
+backend/node_modules/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/data/community_posts.json
+backend/uploads/
